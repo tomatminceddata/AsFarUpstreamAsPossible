@@ -1,0 +1,20 @@
+# Labels for the Entity bundle ring groups (grouping_step1_fit_communities.py)
+#
+#   anchor entity = label
+#
+# The group that holds the anchor gets the label. Pick an anchor that sits
+# firmly in its group (high confidence in out/communities-preview.csv), so the
+# label survives a refit. The first anchor that matches a group wins; a group
+# without a label is named automatically. Edit freely, then either refit
+# (--write) or keep the stored groups and only rename them (--labels-only --write).
+#
+# These are the labels of my hub: replace them with your own.
+
+OneLake           = Fabric data platform
+Power BI Service  = Power BI service and admin
+Power Query       = Excel, Power Query and classic BI
+Tabular Editor    = Tabular Editor and model tooling
+FabCon            = Fabric news and events
+Git               = Dev, CI/CD and Copilot
+DAX Studio        = Performance and modeling
+PowerApps         = Power Platform

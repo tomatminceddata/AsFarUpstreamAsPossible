@@ -1,0 +1,10 @@
+[
+  {
+    "canonical": "Microsoft Fabric",
+    "variants": ["Microsoft Fabric", "Fabric"],
+    "rationale": "Example entry: same product, short and long name",
+    "comment": "Replace this file with your own list",
+    "fate": "COLLAPSE",
+    "not_a_variant_of": []
+  }
+]
