@@ -139,7 +139,7 @@ LEFT JOIN a ON b.kind = 'relation' AND a.row_key   = b.row_key;
 \echo '=== CAP PROBE: relations if v_entity_bundle sent more (top_n entities, cap per entity) ==='
 \echo '    Deneb now receives entity + relation rows only (articles travel inside a measure),'
 \timing on
-\echo '    so the budget is ~10,000 minus top_n. Chosen 2026-12-20: top_n 400, no cap. Approximate: ranks relations by edge count.'
+\echo '    so the budget is ~30,000 minus top_n. Chosen 2026-12-20: top_n 400, no cap. Approximate: ranks relations by edge count.'
 WITH canon AS (
     SELECT entity_id, COALESCE(canonical_id, entity_id) AS cid FROM knowledgegraph.entities
 ),

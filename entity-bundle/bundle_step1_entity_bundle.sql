@@ -60,7 +60,7 @@
 --   psql -f bundle_step1_entity_bundle.sql
 --
 -- Idempotent (CREATE OR REPLACE VIEW). The checks at the end print the row
--- counts per kind: Deneb loads 10,000 rows unless "Override row limit" is on.
+-- counts per kind: Deneb 2.0 loads 30,000 rows unless "Override row limit" is on.
 -- =====================================================================
 
 \set ON_ERROR_STOP on
@@ -230,7 +230,7 @@ COMMENT ON VIEW knowledgegraph.v_entity_bundle IS
 -- Checks
 -- ---------------------------------------------------------------------
 \echo ''
-\echo '=== rows per kind (Deneb default limit: 10,000 in total) ==='
+\echo '=== rows per kind (Deneb 2.0 default limit: 30,000 in total) ==='
 \timing on
 SELECT kind, count(*) AS rows FROM knowledgegraph.v_entity_bundle GROUP BY kind ORDER BY kind;
 \timing off
