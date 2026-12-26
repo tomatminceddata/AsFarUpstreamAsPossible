@@ -2,7 +2,11 @@
 
 Part of **AsFarUpstreamAsPossible**: do the work as far upstream as possible, with the tooling of your choice. Here that is Python and SQL.
 
-The Python and SQL behind the Entity Bundle, a hierarchical edge bundling visual for Power BI (Deneb / Vega): from the LightRAG store to the view the visual reads.
+The Python and SQL behind the Entity Bundle, a hierarchical edge bundling visual for Power BI (Deneb / Vega): from the LightRAG store to the table the visual reads.
+
+The Deneb spec and a live demo are in [this gist](https://gist.github.com/tomatminceddata/53ff9ba17f617b879e55d22a49ada16b).
+
+> **Changed on December 26, 2026:** the visual now reads the table `EdgeBundling`, with new column names. Script 11 creates it from the main view. The scripts 1 to 10 are unchanged, so if you have run them already, you only need the new one.
 
 ## Before you start
 
@@ -33,6 +37,7 @@ psql -f bundle_step1_entity_bundle.sql                  # the main view
 python3 grouping_step1_fit_communities.py --write       # the groups (edit community-labels.txt first)
 psql -f bundle_step2_bridges.sql                        # mentions, attestations, focus slicer
 psql -f bundle_step3_docs_bridge.sql                    # the bridge
+psql -f bundle_step4_edge_bundling.sql                  # the table EdgeBundling for the visual
 ```
 
 ## What each script does
@@ -63,7 +68,7 @@ Creates the table that stores the group of each entity. The groups are stored, n
 
 ### 7. `bundle_step1_entity_bundle.sql`
 
-Creates the main view, `knowledgegraph.v_entity_bundle`: entities, relations and articles as rows of one table, because a Deneb visual receives exactly one dataset. All settings are at the top of the view, such as the number of candidates for the ring. The checks at the end list the most mentioned entities; use them to find names that aren't topics, and add those to the `excluded` list.
+Creates the main view, `knowledgegraph.v_entity_bundle`: entities, relations and articles as rows of one table. It decides what can appear on the ring. All settings are at the top of the view, such as the number of candidates for the ring. The checks at the end list the most mentioned entities; use them to find names that aren't topics, and add those to the `excluded` list.
 
 ### 8. `grouping_step1_fit_communities.py`
 
@@ -76,6 +81,10 @@ Creates two views that say which article mentions which entity, and which articl
 ### 10. `bundle_step3_docs_bridge.sql`
 
 Combines the two views from script 9 into one bridge that uses the same key as the main view. With it, Power BI can use ordinary relationships, and the measure that counts articles becomes a simple `COUNTROWS`. In my report, this cut the DAX query for a slicer click from 5.8 seconds to 31 milliseconds.
+
+### 11. `bundle_step4_edge_bundling.sql`
+
+Creates `knowledgegraph.v_edge_bundling`, the table `EdgeBundling` that the visual reads. It takes the entities and relations of the main view and gives them neutral names: objects and links, with a key at both ends. The same table structure also works for other graphs, such as a semantic model, so one Deneb spec can draw them all. Load this view into Power BI instead of the main view, and relate the bridge from script 10 to it.
 
 ## The other files
 
